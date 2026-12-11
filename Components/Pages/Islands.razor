@@ -1,0 +1,81 @@
+@page "/Islands"
+
+@using DiscoverBahamas.Components;
+
+@rendermode InteractiveServer
+
+<PageTitle>Explore Our Islands</PageTitle>
+
+        <div class="container m-5">
+            <h1>Explore Our Islands</h1>
+            <p>Discover the beautiful islands of the Bahamas</p>
+            
+            <input class="container m-4"
+                   placeholder="Search for an island..."
+                   @bind="searchText"
+                   @bind:event="oninput"/>
+            
+            <div class="mb-4">
+                <label> Select a Region</label>
+                <select class="form-select" @bind="selectRegion">
+                    <option value="All">All Bahamas</option>
+                    <option value="Northern Bahamas"> Northern Bahamas</option>
+                    <option value="Central Bahamas"> Central Bahamas</option>
+                    <option val="Southern Bahamas"> Southern Bahamas</option>
+                </select>
+            </div>
+            <div class="row">
+                @foreach (var island in filteredIslands)
+                {
+                    <div class="col-12 col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img style="height: 15em; width:auto" src="@island.Image" class="card-img-top" alt="@island.Name">
+                        <div class="card-body">
+                            <h4>@island.Name</h4>
+                            <p>@island.Description</p>
+                            
+                            <a href="@($"/islands/{island.Slug}")"
+                               class="btn btn-primary">
+                                Go to Island
+                            </a>
+
+                        </div>
+                    </div>
+                    </div>
+                }
+            </div>
+            @if (selectedIsland != null)
+            {
+                <div class="alert alert-info mt-4">
+                    <h3>@selectedIsland.Name</h3>
+                    <p>@selectedIsland.Description</p>
+                    <button class="btn btn-secondary" @onclick="closeDetails">Close</button>
+                </div>
+            }
+        </div>
+            @code {
+                private string searchText = "";
+                private Island? selectedIsland;
+                private string selectRegion = "All";
+
+              
+                    private List<Island> islands = IslandData.Islands;
+
+                    private IEnumerable<Island> filteredIslands =>
+                    islands.Where(island =>
+                        (selectRegion == "All" || island.Region == selectRegion)
+                        &&
+                        island.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase)
+                    );
+
+                private void showDetails(Island island)
+                {
+                    selectedIsland = island;
+                }
+
+                private void closeDetails()
+                {
+                    selectedIsland = null;
+                }
+
+            }

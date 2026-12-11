@@ -1,0 +1,112 @@
+﻿
+@page "/"
+@rendermode InteractiveServer
+@using DiscoverBahamas.Components
+<PageTitle>Discover The Bahamas</PageTitle>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to The Bahamas</h1>
+        <p>Discover beautiful beaches, amazing islands, and rich culture.</p>
+        
+        <a class="btn btn-warning" href="/islands">Explore our Islands</a>
+    </div>
+</section>
+
+<section class="container my-5">
+    <h2 class="text-center">Featured Destinations</h2>
+    
+    <div class="row">
+        @foreach (var island in featuredIslands)
+        {
+            <div class="col-4">
+                <div class="card h-100">
+                    <img src="@island.Image" class="img-fluid card-top" alt="@island.Name">
+                    <div class="card-body">
+                        <h4>@island.Name</h4>
+                        <p>@island.Description</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="facts-sections text-center">
+    <p>@currentFact</p>
+    <button class="btn btn-primary" @onclick="ShowRandomFact">Show Another Fact
+    </button>
+</section>
+
+@code
+{
+    //private List<Island> featuredIslands = new(){};
+    private List<string> facts = new()
+    {
+        "Did you know",
+        "The Bahamas has around 700 Islands and cays.",
+        "The Capital of the Bahamas is Nassau",
+        "The Bahamas independence in 1973",
+        " The Bahamas head of State is the King of England"
+    };
+    
+    private string currentFact = "The Bahamas gained independence in 1973";
+
+    private void ShowRandomFact()
+    {
+        Random random = new();
+        int index = random.Next(facts.Count);
+        currentFact = facts [index];
+    }
+    
+    public class Island
+    {
+        public String Name;
+        public String Image;
+        public String Description;
+
+        public Island(String name, String image, String description)
+        {
+            this.Name = name;
+            this.Image = image;
+            this.Description = description;
+        }
+    }
+
+    public List<Island> featuredIslands = [
+        new (
+            "New Providence", 
+            "https://images.trvl-media.com/place/601784/4f5e8744-f104-4a89-8213-edd90fbf0830.jpg", 
+            "Home of Nassau"
+        ),
+        new (
+            "Grand Bahama", 
+            "https://www.islandlivingrealestate.com/uploads/agent-10/aerial_bahamas2000mdc-027.jpeg",
+            "Home of Freeport"
+        ),
+        new (
+            "Abaco", 
+            "https://symphony.cdn.tambourine.com/abaco-beach-resort-marina/media/abacobeachresort-amp-marina-02-aboutourmarina-03-longtermstays-65dcb28d9ce0d.jpg", 
+            "Home of Marsh Harbour"
+        ),
+        new (
+            "Eleuthera",
+                "https://gerbersunderway.com/wp-content/uploads/2024/01/IMG_7149-1980x1485.jpeg",
+                "Home of the famous Glass Bridge"
+            
+            ),
+        new (
+            "Cat Island",
+            "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/ea1080c5-9aa3-4ee4-bf96-a18a0e862ac4",
+            "Mount Alvernia"
+            ),
+        
+        new(
+            "Long Island",
+            "https://images.trvl-media.com/place/6218760/4439102c-af97-49dc-b3fe-9ee8c0ab9120.jpg",
+            "Dean's Blue hole"
+            ),
+        
+        
+    ];
+}

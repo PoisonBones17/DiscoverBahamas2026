@@ -1,0 +1,43 @@
+.hero{
+    background: url('images/nassau.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 28.125em;
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    
+}
+.hero-content h1{
+    font-size: 5em;
+    font-weight: bold;
+}
+.hero p{
+    font-size: 2em;
+}
+card{
+    border: none;
+    overflow: hidden;
+    transition: 0.3s;
+    
+}
+card:hover{
+    transform: translateY(-8px);
+    
+}
+.card-img-top{
+    height: 220px;
+    object-fit: cover;
+}
+
+.facts-section{
+    background-color: #e0f7fa;
+    padding:60px 20px;
+}
+@media(max-width:768px){
+    .hero-content h1{
+        font-size: 32px;
+    }
+}

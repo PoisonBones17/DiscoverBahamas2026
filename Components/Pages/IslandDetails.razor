@@ -1,0 +1,53 @@
+@page "/islands/{Slug}"
+
+@using DiscoverBahamas.Components
+
+<PageTitle>
+    @(island?.Name ?? "Island Not Found")
+</PageTitle>
+
+@if (island == null)
+{
+    <div>
+        <h2> Island Not Found</h2>
+        <p>The requested island does not exist.</p>
+    
+        <a href="/island" class="btn-primary"> Back to Island</a>
+    </div>
+}
+else
+{
+
+    <div class="Container mt-5">
+        <h1>@island.Name</h1>
+        <img src="@island.Image" alt="@island.Name" class="img-fluid rounded mb-4"
+             style="width: auto; max-height: 25em; object-fit:cover">
+
+        <h3> About @island.Name </h3>
+        <p>@island.Description</p>
+        <p><strong>Region:</strong>@island.Region</p>
+
+        <a href="/islands" class="btn btn btn-secondary">Back to Islands</a>
+    </div>
+
+@code{
+    [Parameter] public string Slug { get; set; } = "";
+    
+    private Island?  island;
+
+    
+    protected override void OnParametersSet()
+    {
+        island = IslandData.Islands.FirstOrDefault(
+            i => string.Equals(
+                i.Slug,
+                Slug,
+                StringComparison.OrdinalIgnoreCase
+            )
+        );
+    }
+
+    }
+
+}
+
