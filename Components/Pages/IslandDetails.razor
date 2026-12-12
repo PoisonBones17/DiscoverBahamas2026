@@ -13,26 +13,28 @@
 }
 else
 {
-    <div class="container mt-5 mb-5">
-        <h1>@island.Name</h1>
-        <img src="@island.Image" alt="@island.Name" class="img-fluid rounded mb-4"
-             style="width: auto; max-height: 25em; object-fit: cover" />
+    <div class="container island-detail my-4">
+        <a href="/islands">&larr; All Islands</a>
+        <h1 class="mt-3 mb-2">@island.Name</h1>
+        <p class="region-label">Region: @island.Region</p>
+        <img src="@island.Image" alt="@island.Name" class="island-photo mb-4" />
 
-        <h3>About @island.Name</h3>
-        <p>@island.Description</p>
-        <p><strong>Region:</strong> @island.Region</p>
-        @((MarkupString)island.Text)
+        <div class="island-content">
+            <h2>About @island.Name</h2>
+            <p>@island.Description</p>
+            @((MarkupString)island.Text)
 
-        <h3>Top Attractions</h3>
-        <ul>
-            @foreach (var attraction in island.Attractions)
-            {
-                <li>@attraction</li>
-            }
-        </ul>
+            <h3>Top Attractions</h3>
+            <ul class="attraction-list">
+                @foreach (var attraction in island.Attractions)
+                {
+                    <li>@attraction</li>
+                }
+            </ul>
 
-        <a href="/islands" class="btn btn-secondary">Back to Islands</a>
-        <p class="mt-3 small">Tourism reference: <a href="https://www.bahamas.com/islands" target="_blank" rel="noopener noreferrer">The Islands of The Bahamas</a>.</p>
+            <a href="/islands" class="btn btn-secondary mt-3">Back to Islands</a>
+            <p class="mt-3 mb-0 small">Tourism reference: <a href="https://www.bahamas.com/islands" target="_blank" rel="noopener noreferrer">The Islands of The Bahamas</a>.</p>
+        </div>
     </div>
 }
 

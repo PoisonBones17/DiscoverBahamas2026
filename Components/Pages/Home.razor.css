@@ -1,43 +1,29 @@
-.hero{
-    background: url('images/nassau.jpg');
-    background-size: cover;
-    background-position: center;
-    min-height: 28.125em;
+.hero {
+    background: linear-gradient(90deg, rgba(7,42,50,.93), rgba(11,53,64,.70) 50%, rgba(11,53,64,.24)), url('/images/Nassau.jpg') center / cover no-repeat;
+    background-color: var(--ocean);
+    border-radius: 1.1rem;
+    min-height: clamp(340px, 41vw, 510px);
     display: flex;
-    align-content: center;
-    justify-content: center;
-    text-align: center;
+    align-items: center;
     color: white;
-    
-}
-.hero-content h1{
-    font-size: 5em;
-    font-weight: bold;
-}
-.hero p{
-    font-size: 2em;
-}
-card{
-    border: none;
+    padding: clamp(1.5rem, 6vw, 5rem);
     overflow: hidden;
-    transition: 0.3s;
-    
 }
-card:hover{
-    transform: translateY(-8px);
-    
-}
-.card-img-top{
-    height: 220px;
-    object-fit: cover;
-}
-
-.facts-section{
-    background-color: #e0f7fa;
-    padding:60px 20px;
-}
-@media(max-width:768px){
-    .hero-content h1{
-        font-size: 32px;
-    }
+.hero-content { max-width: 690px; }
+.hero-eyebrow { display: inline-block; color: var(--gold); text-transform: uppercase; font-weight: 700; font-size: .8rem; letter-spacing: .12em; margin-bottom: .8rem; }
+.hero-content h1 { color: white; font-size: clamp(2.4rem, 5.5vw, 4.75rem); letter-spacing: -.045em; margin-bottom: 1rem; }
+.hero p { color: #e4f3f3; font-size: clamp(1rem, 2vw, 1.25rem); max-width: 460px; margin-bottom: 1.5rem; }
+.hero-secondary { color: white; display: inline-block; margin: .5rem .65rem; padding: .5rem .7rem; border: 1px solid #bce1e3; border-radius: .65rem; text-decoration: none; font-weight: 600; }
+.hero-secondary:hover { color: var(--gold); border-color: var(--gold); }
+.hero a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.section-eyebrow { color: var(--teal); font-size: .76rem; text-transform: uppercase; font-weight: 700; letter-spacing: .1em; }
+.featured-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.featured-heading h2 { margin: .25rem 0 0; }
+.featured-heading a { font-weight: 600; }
+.destination-region { background: #e4f3f3; color: var(--ocean); font-size: .78rem; padding: .25rem .6rem; border-radius: 1rem; margin-bottom: .7rem; font-weight: 600; }
+.facts-sections { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: clamp(1rem, 3vw, 2rem); background: #fff0c6; border-radius: 1rem; margin: 2rem 0; }
+.facts-sections p { font-size: 1.15rem; font-weight: 600; margin: .25rem 0 0; }
+@media (max-width: 640px) {
+    .hero { background-image: linear-gradient(90deg, rgba(7,42,50,.94), rgba(11,53,64,.65)), url('/images/Nassau.jpg'); }
+    .hero-secondary { margin-left: 0; }
 }

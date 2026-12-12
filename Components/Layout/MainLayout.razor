@@ -1,15 +1,28 @@
 ﻿@inherits LayoutComponentBase
 
-<div class="container-fluid p-0">
-    <!-- Top Header Navigation Bar (Replacing the default "top-row" class entirely) -->
-    <header class="w-100">
+<div class="site-shell">
+    <header>
         <NavMenu />
     </header>
 
-    <!-- Main Content Area with proper padding -->
-    <main class="container-fluid px-4 py-3">
+    <main class="site-main">
         <article class="content">
             @Body
         </article>
     </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <a class="footer-brand" href="/">Discover<span>Bahamas</span></a>
+                <p>A guide to the islands, people and traditions of The Bahamas.</p>
+                <small>&copy; @DateTime.Now.Year Discover Bahamas</small>
+            </div>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="/islands">Islands</a>
+                <a href="/culture">Culture</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+    </footer>
 </div>

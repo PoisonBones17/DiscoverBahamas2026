@@ -1,30 +1,36 @@
-﻿
-@page "/"
+﻿@page "/"
 @rendermode InteractiveServer
 @using DiscoverBahamas.Components
 <PageTitle>Discover The Bahamas</PageTitle>
 
 <section class="hero">
     <div class="hero-content">
-        <h1>Welcome to The Bahamas</h1>
+        <span class="hero-eyebrow">Explore our islands</span>
+        <h1>Welcome to<br />The Bahamas</h1>
         <p>Discover beautiful beaches, amazing islands, and rich culture.</p>
-        
         <a class="btn btn-warning" href="/islands">Explore our Islands</a>
+        <a class="hero-secondary" href="/culture">Discover the culture</a>
     </div>
 </section>
 
 <section class="container my-5">
-    <h2 class="text-center">Featured Destinations</h2>
-    
-    <div class="row">
+    <div class="featured-heading">
+        <div>
+            <span class="section-eyebrow">Where to go</span>
+            <h2>Explore Our Destinations</h2>
+        </div>
+        <a href="/islands">See all islands &rarr;</a>
+    </div>
+    <div class="row g-4">
         @foreach (var island in featuredIslands)
         {
-            <div class="col-4">
+            <div class="col-12 col-sm-6 col-lg-4">
                 <div class="card h-100">
-                    <img src="@island.Image" class="img-fluid card-top" alt="@island.Name">
+                    <img src="@GetImage(island)" class="card-img-top" alt="@island.Name" />
                     <div class="card-body">
                         <h4>@island.Name</h4>
                         <p>@island.Description</p>
+                        <a class="btn btn-primary" href="@($"/islands/{island.Slug}")">Explore Island</a>
                     </div>
                 </div>
             </div>
@@ -32,81 +38,91 @@
     </div>
 </section>
 
-<section class="facts-sections text-center">
-    <p>@currentFact</p>
-    <button class="btn btn-primary" @onclick="ShowRandomFact">Show Another Fact
-    </button>
+<section class="facts-sections">
+    <div>
+        <span class="section-eyebrow">Did you know?</span>
+        <p>@currentFact</p>
+    </div>
+    <button class="btn btn-secondary" @onclick="ShowRandomFact">Show Another Fact</button>
 </section>
 
-@code
-{
-    //private List<Island> featuredIslands = new(){};
-    private List<string> facts = new()
+@code {
+    private readonly List<Island> featuredIslands = IslandData.Islands
+        .OrderByDescending(i => i.Name == "New Providence").ToList();
+
+    private readonly List<string> facts = new()
     {
-        "Did you know",
-        "The Bahamas has around 700 Islands and cays.",
-        "The Capital of the Bahamas is Nassau",
-        "The Bahamas independence in 1973",
-        " The Bahamas head of State is the King of England"
+        "The Bahamas has hundreds of islands and cays.",
+        "The capital of The Bahamas is Nassau.",
+        "The Bahamas gained independence on July 10, 1973.",
+        "The Bahamas is a constitutional monarchy."
     };
-    
-    private string currentFact = "The Bahamas gained independence in 1973";
+
+    private string currentFact = "The Bahamas gained independence on July 10, 1973.";
 
     private void ShowRandomFact()
     {
-        Random random = new();
-        int index = random.Next(facts.Count);
-        currentFact = facts [index];
+        var otherFacts = facts.Where(fact => fact != currentFact).ToList();
+        currentFact = otherFacts[Random.Shared.Next(otherFacts.Count)];
     }
-    
-    public class Island
+    private string GetImage(Island island)
     {
-        public String Name;
-        public String Image;
-        public String Description;
-
-        public Island(String name, String image, String description)
+        switch (island.Name)
         {
-            this.Name = name;
-            this.Image = image;
-            this.Description = description;
+            case "New Providence":
+                return "https://images.trvl-media.com/place/601784/4f5e8744-f104-4a89-8213-edd90fbf0830.jpg";
+
+            case "Grand Bahama":
+                return "https://www.islandlivingrealestate.com/uploads/agent-10/aerial_bahamas2000mdc-027.jpeg";
+
+            case "Abaco":
+                return "https://symphony.cdn.tambourine.com/abaco-beach-resort-marina/media/abacobeachresort-amp-marina-02-aboutourmarina-03-longtermstays-65dcb28d9ce0d.jpg";
+
+            case "Eleuthera":
+                return "https://gerbersunderway.com/wp-content/uploads/2024/01/IMG_7149-1980x1485.jpeg";
+
+            case "Cat Island":
+                return "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/ea1080c5-9aa3-4ee4-bf96-a18a0e862ac4";
+
+            case "Long Island":
+                return "https://images.trvl-media.com/place/6218760/4439102c-af97-49dc-b3fe-9ee8c0ab9120.jpg";
+                
+            case "Andros":
+                return "https://tempo.cdn.tambourine.com/windsong/media/cache/bmot-andros-mainsite-hotels-5f58b5e0130d7-1500x643.jpg";
+
+
+            case "Exuma":
+                return "https://images.myguide-cdn.com/bahamas/activities/from-nassau-exuma-swimming-pigs-sharks-and-more/large/from-nassau-exuma-swimming-pigs-sharks-and-more-7303805.jpg";
+
+            case "Bimini":
+                return "https://www.royalcaribbean.com/media-assets/pmc/content/dam/shore-x/bimini-bmi/2a20-beach-360-experience/white-sand-beach-bimini.jpg?w=1024";
+
+            case "Berry Islands":
+                return "https://www.coldwellbankerbahamas.com/images/listing_photos/45950_great.harbour.cay.vacant.lot.bahamas5.jpg";
+
+            case "San Salvador":
+                return "https://assets.dream.clubmed/pm_7531_583_583401-0sb2g5pita-swhr.jpg";
+
+            case "Rum Cay":
+                return "https://img.marinas.com/v2/079dd1ea94eb5761b7fbe840e9f818b927582d5393c041bac9d1ed1404b946dc.jpg";
+
+            case "Inagua":
+                return "https://bnt.bs/storage/2020/01/GROOMELISSA_InaguaBirds-7-768x512.jpg";
+
+            case "Mayaguana":
+                return "https://tempo.cdn.tambourine.com/windsong/media/cache/windsong-mayaguana-gallery-1-5fabf7a7e4dc1-765x708.jpg";
+
+            case "Acklins":
+                return "https://images.squarespace-cdn.com/content/v1/5fda636fb99c7732c1ecde43/8d27ede5-2c1a-4f7a-9487-024e0179cff7/Top%2BChoice%2BBonefish%2BLodge%2BOut%2Bto%2BSea.jpg?format=1500w";
+
+            case "Crooked Island":
+                return "https://images.squarespace-cdn.com/content/v1/5bedd4ed7e3c3a7210d3d370/1547822995564-BR8UKY9LC0VN6WK7L55U/aa0625a0-083d-42e5-bd56-f47fc9e65c29.JPG?format=2500w";
+
+            case "Ragged Island":
+                return "https://upload.wikimedia.org/wikipedia/commons/2/2b/ISS020-E-26962_-_View_of_Bahamas--Ragged_Island.jpg";
+
+            default:
+                return island.Image;
         }
     }
-
-    public List<Island> featuredIslands = [
-        new (
-            "New Providence", 
-            "https://images.trvl-media.com/place/601784/4f5e8744-f104-4a89-8213-edd90fbf0830.jpg", 
-            "Home of Nassau"
-        ),
-        new (
-            "Grand Bahama", 
-            "https://www.islandlivingrealestate.com/uploads/agent-10/aerial_bahamas2000mdc-027.jpeg",
-            "Home of Freeport"
-        ),
-        new (
-            "Abaco", 
-            "https://symphony.cdn.tambourine.com/abaco-beach-resort-marina/media/abacobeachresort-amp-marina-02-aboutourmarina-03-longtermstays-65dcb28d9ce0d.jpg", 
-            "Home of Marsh Harbour"
-        ),
-        new (
-            "Eleuthera",
-                "https://gerbersunderway.com/wp-content/uploads/2024/01/IMG_7149-1980x1485.jpeg",
-                "Home of the famous Glass Bridge"
-            
-            ),
-        new (
-            "Cat Island",
-            "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/ea1080c5-9aa3-4ee4-bf96-a18a0e862ac4",
-            "Mount Alvernia"
-            ),
-        
-        new(
-            "Long Island",
-            "https://images.trvl-media.com/place/6218760/4439102c-af97-49dc-b3fe-9ee8c0ab9120.jpg",
-            "Dean's Blue hole"
-            ),
-        
-        
-    ];
 }
